@@ -77,6 +77,21 @@ The transition will touch almost every layer of the technology ecosystem.
 
 **Exchanges and blockchain networks** face a more complicated challenge. Exchanges rely on cryptography for account authentication, custody, communications, and wallet infrastructure. Public blockchains also use digital signatures to authorize transactions. Upgrading a centralized service is not the same as upgrading a decentralized protocol: a blockchain migration can require coordination among developers, validators, wallet providers, exchanges, and users. There is no single switch that makes every wallet quantum-resistant.
 
+
+### A personal question from my X timeline: what if Bitcoin got hacked?
+
+I started thinking about this after seeing memes on X about quantum computers supposedly wiping out Bitcoin. The memes are funny. The internet has a special talent for jumping straight from a scientific breakthrough to *“welp, there goes everyone's savings.”* But underneath the jokes is a serious question: could a future quantum computer steal someone's bitcoin?
+
+Bitcoin does not rely on a password that a quantum computer simply guesses. Its transaction signatures use elliptic-curve cryptography, including ECDSA and Schnorr signatures. A sufficiently powerful, fault-tolerant quantum computer running Shor's algorithm could, in principle, derive a private key from a public key that has been exposed. An attacker could then create a valid-looking signature and try to spend the affected coins.
+
+That is not the same as instantly rewriting the blockchain, breaking Bitcoin mining, or opening every wallet at once. No publicly known quantum computer can do this today. The risk is also uneven: some Bitcoin public keys are already visible on-chain, while other coins have different levels of exposure. Address reuse and certain older or newer output types can matter.
+
+And here is where the story gets more complicated: what happens to coins whose owners have lost their keys, disappeared, or simply never move them? Does the network create a migration path? What happens if an upgrade makes old signatures unacceptable? Those are technical questions, but they are also questions about governance, ownership, and consensus.
+
+Bitcoin developers are discussing possible responses. **[BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)** proposes an output type intended to reduce one form of public-key exposure, while **[BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki)** explores a longer-term migration away from legacy signatures. Both are still drafts, not upgrades that have been activated across the Bitcoin network.
+
+So no, I would not read a meme on X and rush to sell my bitcoin. But I also would not dismiss the issue because the memes make it look ridiculous. The joke is that quantum computers might steal the coins. The serious question is whether a decentralized network can agree on how to protect them before that becomes possible.
+
 **Device and robotics manufacturers** should pay attention early. Drones, agricultural sensors, industrial controllers, and autonomous machines may remain deployed for years. Secure boot, firmware signing, device identity, and remote updates all depend on cryptographic choices. A device that cannot receive a secure algorithm update may become a long-term liability.
 
 **Governments and critical infrastructure operators** need migration plans that account for legacy equipment, procurement cycles, suppliers, and systems that cannot easily be taken offline.
@@ -154,5 +169,7 @@ The quantum transition should not begin when the first system fails. It should b
 - [NIST: Post-Quantum Cryptography Standards](https://csrc.nist.gov/projects/post-quantum-cryptography)
 - [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (October 2026)](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
 - [NIST: Migration to Post-Quantum Cryptography — Frequently Asked Questions](https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/)
+- [Bitcoin BIP-360: Pay-to-Merkle-Root](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) (draft)
+- [Bitcoin BIP-361: Post Quantum Migration and Legacy Signature Sunset](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki) (draft)
 - [NSA: Immediate Transition to Post-Quantum Cryptography (December 2, 2026)](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
 - [Joint industry statement supporting accelerated post-quantum migration](https://www.anthropic.com/news/post-quantum-cryptography)
