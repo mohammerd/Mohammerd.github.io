@@ -77,7 +77,6 @@ The transition will touch almost every layer of the technology ecosystem.
 
 **Exchanges and blockchain networks** face a more complicated challenge. Exchanges rely on cryptography for account authentication, custody, communications, and wallet infrastructure. Public blockchains also use digital signatures to authorize transactions. Upgrading a centralized service is not the same as upgrading a decentralized protocol: a blockchain migration can require coordination among developers, validators, wallet providers, exchanges, and users. There is no single switch that makes every wallet quantum-resistant.
 
-
 ### A personal question from my X timeline: what if Bitcoin got hacked?
 
 I started thinking about this after seeing memes on X about quantum computers supposedly wiping out Bitcoin. The memes are funny. The internet has a special talent for jumping straight from a scientific breakthrough to *“welp, there goes everyone's savings.”* But underneath the jokes is a serious question: could a future quantum computer steal someone's bitcoin?
