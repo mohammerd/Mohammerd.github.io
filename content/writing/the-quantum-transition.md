@@ -7,7 +7,7 @@ draft: true
 
 # The Quantum Transition: Why Cryptography Must Evolve Before It Breaks
 
-*Quantum computing is not about to switch off the internet. But it is forcing a long, difficult upgrade to the cryptographic foundations of digital life—and the work needs to start now.*
+_Quantum computing is not about to switch off the internet. But it is forcing a long, difficult upgrade to the cryptographic foundations of digital life—and the work needs to start now._
 
 A lot of the technology we use every day depends on something most people never see: cryptography.
 
@@ -79,7 +79,7 @@ The transition will touch almost every layer of the technology ecosystem.
 
 ### A personal question from my X timeline: what if Bitcoin got hacked?
 
-I started thinking about this after seeing memes on X about quantum computers supposedly wiping out Bitcoin. The memes are funny. The internet has a special talent for jumping straight from a scientific breakthrough to *“welp, there goes everyone's savings.”* But underneath the jokes is a serious question: could a future quantum computer steal someone's bitcoin?
+I started thinking about this after seeing memes on X about quantum computers supposedly wiping out Bitcoin. The memes are funny. The internet has a special talent for jumping straight from a scientific breakthrough to _“welp, there goes everyone's savings.”_ But underneath the jokes is a serious question: could a future quantum computer steal someone's bitcoin?
 
 Bitcoin does not rely on a password that a quantum computer simply guesses. Its transaction signatures use elliptic-curve cryptography, including ECDSA and Schnorr signatures. A sufficiently powerful, fault-tolerant quantum computer running Shor's algorithm could, in principle, derive a private key from a public key that has been exposed. An attacker could then create a valid-looking signature and try to spend the affected coins.
 
