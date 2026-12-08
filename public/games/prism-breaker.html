@@ -630,6 +630,25 @@
       const MAX_BALL_SPEED = 690;
       const STORAGE_KEY = 'prism_breaker_overdrive_best_v1';
 
+      // Phones and constrained devices get a lighter render profile. The
+      // gameplay physics remain identical; only rendering detail is reduced.
+      const HAS_COARSE_POINTER =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(pointer: coarse)').matches;
+      const HARDWARE_THREADS = navigator.hardwareConcurrency || 8;
+      const DEVICE_MEMORY_GB = navigator.deviceMemory || 8;
+      const LOW_POWER_DEVICE =
+        HAS_COARSE_POINTER || HARDWARE_THREADS <= 4 || DEVICE_MEMORY_GB <= 4;
+      const RENDER_PROFILE = {
+        maxDpr: LOW_POWER_DEVICE ? 1.25 : 1.75,
+        starCount: LOW_POWER_DEVICE ? 30 : 65,
+        maxParticles: LOW_POWER_DEVICE ? 140 : 360,
+        particleScale: LOW_POWER_DEVICE ? 0.55 : 1,
+        trailLength: LOW_POWER_DEVICE ? 6 : 12,
+        idleFrameInterval: LOW_POWER_DEVICE ? 1000 / 20 : 1000 / 30
+      };
+      let lastChronoDisplay = -1;
+
       // Brick Palette by type / row
       const NEON_COLORS = [
         { fill: '#22d3ee', glow: 'rgba(34, 211, 238, 0.7)' },  // Cyan
@@ -761,7 +780,7 @@
       // 3. DOM ELEMENTS & CANVAS SETUP
       // =======================================================================
       const canvas = document.getElementById('gameCanvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
       const stageFrame = document.getElementById('stageFrame');
 
       const hudScore = document.getElementById('hudScore');
@@ -797,7 +816,7 @@
 
       function resizeCanvas() {
         const rect = stageFrame.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, RENDER_PROFILE.maxDpr);
         canvas.width = Math.max(1, Math.round(rect.width * dpr));
         canvas.height = Math.max(1, Math.round(rect.height * dpr));
         renderScale = canvas.width / VIRTUAL_W;
@@ -865,7 +884,7 @@
       // Initialize ambient parallax starfield
       function initStars() {
         state.stars = [];
-        for (let i = 0; i < 65; i++) {
+        for (let i = 0; i < RENDER_PROFILE.starCount; i++) {
           state.stars.push({
             x: Math.random() * VIRTUAL_W,
             y: Math.random() * VIRTUAL_H,
@@ -1033,7 +1052,14 @@
       }
 
       function spawnBrickParticles(x, y, w, h, color, count = 14) {
-        for (let i = 0; i < count; i++) {
+        const requestedCount = Math.ceil(count * RENDER_PROFILE.particleScale);
+        const availableCount = Math.max(
+          0,
+          RENDER_PROFILE.maxParticles - state.particles.length,
+        );
+        const particleCount = Math.min(requestedCount, availableCount);
+
+        for (let i = 0; i < particleCount; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = 70 + Math.random() * 240;
           state.particles.push({
@@ -1128,6 +1154,7 @@
           const pts = basePts * multiplier;
           state.score += pts;
           saveBestScore();
+          updateHUD();
 
           const cx = brick.x + brick.w / 2;
           const cy = brick.y + brick.h / 2;
@@ -1206,7 +1233,13 @@
             btnChrono.classList.remove('active');
           }
         }
-        chronoFill.style.width = `${state.chronoEnergy}%`;
+        const chronoStep = LOW_POWER_DEVICE ? 5 : 2;
+        const chronoDisplay =
+          Math.round(state.chronoEnergy / chronoStep) * chronoStep;
+        if (chronoDisplay !== lastChronoDisplay) {
+          chronoFill.style.width = `${chronoDisplay}%`;
+          lastChronoDisplay = chronoDisplay;
+        }
 
         const dt = rawDt * state.timeScale;
 
@@ -1269,7 +1302,7 @@
 
           // Store ribbon trail
           b.trail.push({ x: b.x, y: b.y });
-          if (b.trail.length > 12) b.trail.shift();
+          if (b.trail.length > RENDER_PROFILE.trailLength) b.trail.shift();
 
           const dist = Math.hypot(b.vx * dt, b.vy * dt);
           const steps = Math.max(1, Math.ceil(dist / (b.r * 0.7)));
@@ -1330,7 +1363,10 @@
               b.powerStrike = isFastSwing;
 
               // Reset combo when touching paddle (rewards aerial chains!)
-              state.combo = 0;
+              if (state.combo !== 0) {
+                state.combo = 0;
+                updateHUD();
+              }
               p.flash = 1;
               sound.playPaddleBounce(isFastSwing);
 
@@ -1455,7 +1491,10 @@
           ) {
             // Disruptor stuns combo & shrinks wide paddle
             state.bossProjectiles.splice(i, 1);
-            state.combo = 0;
+            if (state.combo !== 0) {
+              state.combo = 0;
+              updateHUD();
+            }
             state.wideTimer = 0;
             state.paddle.targetW = BASE_PADDLE_W;
             triggerShake(7, 0.2);
@@ -1559,7 +1598,6 @@
           buildStage(state.stage);
         }
 
-        updateHUD();
       }
 
       function damageBoss(dmg, hx, hy) {
@@ -1575,6 +1613,7 @@
         if (boss.hp <= 0) {
           state.score += 1500;
           saveBestScore();
+          updateHUD();
           sound.playExplosion();
           triggerShake(14, 0.4);
           addShockwave(boss.x, boss.y, '#f43f5e', 180);
@@ -1620,15 +1659,20 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
 
-        // Chrono-Slow Blue-Violet Vignette Tint
+        // Chrono-Slow tint uses a flat overlay on low-power devices instead
+        // of creating a fresh radial gradient on every animation frame.
         if (state.timeScale < 0.9) {
-          const chronoGrad = ctx.createRadialGradient(
-            VIRTUAL_W / 2, VIRTUAL_H / 2, 120,
-            VIRTUAL_W / 2, VIRTUAL_H / 2, 460
-          );
-          chronoGrad.addColorStop(0, 'rgba(34, 211, 238, 0.02)');
-          chronoGrad.addColorStop(1, 'rgba(124, 58, 237, 0.22)');
-          ctx.fillStyle = chronoGrad;
+          if (LOW_POWER_DEVICE) {
+            ctx.fillStyle = 'rgba(124, 58, 237, 0.10)';
+          } else {
+            const chronoGrad = ctx.createRadialGradient(
+              VIRTUAL_W / 2, VIRTUAL_H / 2, 120,
+              VIRTUAL_W / 2, VIRTUAL_H / 2, 460
+            );
+            chronoGrad.addColorStop(0, 'rgba(34, 211, 238, 0.02)');
+            chronoGrad.addColorStop(1, 'rgba(124, 58, 237, 0.22)');
+            ctx.fillStyle = chronoGrad;
+          }
           ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
         }
 
@@ -1661,7 +1705,7 @@
           ctx.strokeStyle = '#10b981';
           ctx.lineWidth = 4;
           ctx.shadowColor = '#10b981';
-          ctx.shadowBlur = 16;
+          ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : 16;
           ctx.beginPath();
           ctx.moveTo(16, VIRTUAL_H - 8);
           ctx.lineTo(VIRTUAL_W - 16, VIRTUAL_H - 8);
@@ -1673,7 +1717,7 @@
         for (const b of state.bricks) {
           ctx.save();
           ctx.shadowColor = b.glow;
-          ctx.shadowBlur = b.hitFlash > 0 ? 22 : 10;
+          ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : (b.hitFlash > 0 ? 22 : 10);
 
           drawRoundedRect(b.x, b.y, b.w, b.h, 6);
           ctx.fillStyle = b.hitFlash > 0 ? '#ffffff' : b.color;
@@ -1724,7 +1768,7 @@
           const by = boss.y - boss.h / 2;
           ctx.save();
           ctx.shadowColor = '#f43f5e';
-          ctx.shadowBlur = 22;
+          ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : 22;
           drawRoundedRect(bx, by, boss.w, boss.h, 10);
           ctx.fillStyle = boss.hitFlash > 0 ? '#ffffff' : '#be123c';
           ctx.fill();
@@ -1745,7 +1789,7 @@
         for (const proj of state.bossProjectiles) {
           ctx.save();
           ctx.shadowColor = '#f43f5e';
-          ctx.shadowBlur = 12;
+          ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : 12;
           ctx.fillStyle = '#fb7185';
           ctx.beginPath();
           ctx.arc(proj.x, proj.y, proj.r, 0, Math.PI * 2);
@@ -1761,7 +1805,7 @@
         for (const l of state.lasers) {
           ctx.save();
           ctx.shadowColor = '#ec4899';
-          ctx.shadowBlur = 12;
+          ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : 12;
           ctx.fillStyle = '#f472b6';
           ctx.fillRect(l.x - 2, l.y - 12, 4, 16);
           ctx.fillStyle = '#fff';
@@ -1776,7 +1820,7 @@
           ctx.translate(pu.x, pu.y);
           ctx.scale(scale, scale);
           ctx.shadowColor = pu.color;
-          ctx.shadowBlur = 14;
+          ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : 14;
           ctx.fillStyle = '#0f172a';
           ctx.beginPath();
           ctx.arc(0, 0, pu.r, 0, Math.PI * 2);
@@ -1798,7 +1842,7 @@
         ctx.save();
         const paddleColor = state.laserTimer > 0 ? '#ec4899' : (state.wideTimer > 0 ? '#10b981' : '#22d3ee');
         ctx.shadowColor = paddleColor;
-        ctx.shadowBlur = 18 + p.flash * 14;
+        ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : (18 + p.flash * 14);
         const pGrad = ctx.createLinearGradient(p.x - p.w / 2, p.y, p.x + p.w / 2, p.y);
         pGrad.addColorStop(0, '#0ea5e9');
         pGrad.addColorStop(0.5, p.flash > 0.2 ? '#ffffff' : paddleColor);
@@ -1833,7 +1877,7 @@
           ctx.save();
           const ballGlow = isNova ? '#f97316' : (b.powerStrike ? '#fbbf24' : '#22d3ee');
           ctx.shadowColor = ballGlow;
-          ctx.shadowBlur = 18;
+          ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : 18;
           ctx.fillStyle = isNova ? '#fdba74' : '#ffffff';
           ctx.beginPath();
           ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
@@ -1853,14 +1897,14 @@
           ctx.restore();
         }
 
-        // 13. Particles
+        // 13. Particles: one state save for the entire burst, not one per shard.
+        ctx.save();
         for (const pt of state.particles) {
-          ctx.save();
           ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
           ctx.fillStyle = pt.color;
           ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
-          ctx.restore();
         }
+        ctx.restore();
 
         // 14. Floating Score / Combo Popups
         for (const pop of state.popups) {
@@ -1870,7 +1914,7 @@
           ctx.textAlign = 'center';
           ctx.fillStyle = pop.color;
           ctx.shadowColor = 'rgba(0,0,0,0.85)';
-          ctx.shadowBlur = 6;
+          ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : 6;
           ctx.fillText(pop.text, pop.x, pop.y);
           ctx.restore();
         }
@@ -1884,7 +1928,7 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = '#ffffff';
             ctx.shadowColor = '#22d3ee';
-            ctx.shadowBlur = 20;
+            ctx.shadowBlur = LOW_POWER_DEVICE ? 0 : 20;
             const title = (state.stage % 3 === 0) ? `STAGE ${state.stage} — BOSS CORE` : `STAGE ${state.stage}`;
             ctx.fillText(title, VIRTUAL_W / 2, VIRTUAL_H / 2 + 24);
             ctx.restore();
@@ -1905,18 +1949,26 @@
       // 10. HUD & OVERLAY STATE MANAGEMENT
       // =======================================================================
       function updateHUD() {
-        hudScore.textContent = state.score.toLocaleString();
-        hudStage.textContent = String(state.stage);
+        const scoreText = state.score.toLocaleString();
+        if (hudScore.textContent !== scoreText) hudScore.textContent = scoreText;
+
+        const stageText = String(state.stage);
+        if (hudStage.textContent !== stageText) hudStage.textContent = stageText;
+
         const mult = Math.min(10, 1 + Math.floor(state.combo / 3));
-        hudCombo.textContent = `${mult}x`;
+        const comboText = `${mult}x`;
+        if (hudCombo.textContent !== comboText) hudCombo.textContent = comboText;
         hudCombo.classList.toggle('combo-hot', mult >= 3);
 
-        hudLives.innerHTML = '';
-        for (let i = 0; i < 3; i++) {
+        // Build the three life indicators once, then only toggle their state.
+        while (hudLives.children.length < 3) {
           const orb = document.createElement('span');
-          orb.className = 'life-orb' + (i >= state.lives ? ' lost' : '');
+          orb.className = 'life-orb';
           hudLives.appendChild(orb);
         }
+        Array.from(hudLives.children).forEach((orb, index) => {
+          orb.classList.toggle('lost', index >= state.lives);
+        });
       }
 
       function showOverlay({ badge, title, desc, btnText, showLegend, showSummary }) {
@@ -2112,8 +2164,18 @@
       // 12. MAIN ANIMATION LOOP (Starts when the DOM is ready)
       // =======================================================================
       let lastTimestamp = 0;
+      let lastIdleFrameTimestamp = 0;
 
       function gameLoop(timestamp) {
+        const isIdle = state.mode !== 'PLAYING';
+        if (
+          isIdle &&
+          timestamp - lastIdleFrameTimestamp < RENDER_PROFILE.idleFrameInterval
+        ) {
+          requestAnimationFrame(gameLoop);
+          return;
+        }
+
         if (!lastTimestamp) lastTimestamp = timestamp;
         // Cap dt to prevent physics jumps after tab-switching
         const rawDt = Math.min(0.04, (timestamp - lastTimestamp) / 1000);
@@ -2122,6 +2184,7 @@
         update(rawDt);
         draw();
 
+        if (isIdle) lastIdleFrameTimestamp = timestamp;
         requestAnimationFrame(gameLoop);
       }
 
