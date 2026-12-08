@@ -439,6 +439,19 @@ describe('rendered pages', () => {
       ),
     ],
     [
+      'standalone Prism Breaker and Ludo HTML games outside the page graph',
+      both(
+        addFile(
+          'out/games/prism-breaker.html',
+          '<!doctype html><html><body><canvas></canvas></body></html>',
+        ),
+        addFile(
+          'out/games/ludo-royale.html',
+          '<!doctype html><html><body><main>Ludo</main></body></html>',
+        ),
+      ),
+    ],
+    [
       'a text fragment after a real id, and stylesheet files that exist',
       both(
         inHomeBody('<a href="about/#section:~:text=About">Here</a>'),
