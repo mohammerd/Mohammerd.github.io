@@ -14,7 +14,7 @@ const prismHtml = readFileSync(
 );
 
 it('starts PRISM BREAKER when the DOM is ready, without waiting for remote assets', () => {
-  expect(prismHtml).not.toMatch(/window\\.onload\\s*=/);
+  expect(prismHtml).not.toMatch(/window\.onload\s*=/);
   expect(prismHtml).toMatch(/DOMContentLoaded/);
 });
 
