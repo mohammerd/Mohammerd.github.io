@@ -145,6 +145,9 @@ describe('play page', () => {
       'play-game-screen',
     );
     expect(screen.getByTitle(title)).toHaveAttribute('src', withBasePath(path));
+    expect((screen.getByTitle(title) as HTMLIFrameElement).style.height).toBe(
+      'min(70vh, 720px)',
+    );
     expect(
       screen.getByRole('link', { name: /Open in new tab/ }),
     ).toHaveAttribute('href', withBasePath(path));

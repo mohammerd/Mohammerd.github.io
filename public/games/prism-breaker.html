@@ -8,10 +8,10 @@
   <!-- Fonts: Orbitron for crisp arcade display & Inter for clean UI legibility -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 
   <!-- Tone.js for procedural sound synthesis (no external audio files) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
   <style>
     /* =========================================================================
@@ -679,7 +679,7 @@
             this.fxSynth.volume.value = -14;
 
             this.ready = true;
-          } catch (err) {
+          } catch {
             // Audio gracefully degrades if browser blocks autoplay
             this.ready = false;
           }
@@ -2109,7 +2109,7 @@
       });
 
       // =======================================================================
-      // 12. MAIN ANIMATION LOOP (Starts on window.onload)
+      // 12. MAIN ANIMATION LOOP (Starts when the DOM is ready)
       // =======================================================================
       let lastTimestamp = 0;
 
@@ -2125,14 +2125,21 @@
         requestAnimationFrame(gameLoop);
       }
 
-      window.onload = function () {
+      function bootGame() {
         initStars();
         loadBestScore();
         updateHUD();
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
         requestAnimationFrame(gameLoop);
-      };
+      }
+
+      // The animation loop must not wait for remote fonts or optional audio.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootGame, { once: true });
+      } else {
+        bootGame();
+      }
     })();
   </script>
 </body>
