@@ -9,7 +9,10 @@ const games = [
 ];
 
 describe.each(games)('$name loading behaviour', ({ file }) => {
-  const html = readFileSync(join(process.cwd(), 'public', 'games', file), 'utf8');
+  const html = readFileSync(
+    join(process.cwd(), 'public', 'games', file),
+    'utf8',
+  );
 
   it('does not block HTML parsing on third-party scripts', () => {
     const scriptTags = html.match(/<script\b[^>]*>/gi) ?? [];
@@ -18,9 +21,9 @@ describe.each(games)('$name loading behaviour', ({ file }) => {
     );
 
     expect(externalScripts.length).toBeGreaterThan(0);
-    expect(externalScripts.every((tag) => /\b(?:async|defer)\b/i.test(tag))).toBe(
-      true,
-    );
+    expect(
+      externalScripts.every((tag) => /\b(?:async|defer)\b/i.test(tag)),
+    ).toBe(true);
   });
 
   it('loads remote fonts without blocking the first paint', () => {
