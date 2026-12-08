@@ -8,6 +8,16 @@ const games = [
   { name: 'Ludo Royale', file: 'ludo-royale.html' },
 ];
 
+const prismHtml = readFileSync(
+  join(process.cwd(), 'public', 'games', 'prism-breaker.html'),
+  'utf8',
+);
+
+it('starts PRISM BREAKER when the DOM is ready, without waiting for remote assets', () => {
+  expect(prismHtml).not.toMatch(/window\\.onload\\s*=/);
+  expect(prismHtml).toMatch(/DOMContentLoaded/);
+});
+
 describe.each(games)('$name loading behaviour', ({ file }) => {
   const html = readFileSync(
     join(process.cwd(), 'public', 'games', file),
