@@ -679,7 +679,7 @@
             this.fxSynth.volume.value = -14;
 
             this.ready = true;
-          } catch (err) {
+          } catch {
             // Audio gracefully degrades if browser blocks autoplay
             this.ready = false;
           }
