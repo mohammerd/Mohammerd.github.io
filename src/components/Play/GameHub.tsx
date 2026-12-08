@@ -100,6 +100,7 @@ const snakeGameEmbedStyle = {
 const snakeGameFrameStyle = {
   display: 'block',
   width: '100%',
+  height: 'min(70vh, 720px)',
   minHeight: 'min(70vh, 720px)',
   flex: 1,
   border: 0,
