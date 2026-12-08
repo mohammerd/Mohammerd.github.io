@@ -401,10 +401,7 @@ export default function GameHub() {
     );
   }
 
-  if (
-    activeGame === 'prism-breaker' ||
-    activeGame === 'ludo-royale'
-  ) {
+  if (activeGame === 'prism-breaker' || activeGame === 'ludo-royale') {
     const isPrismBreaker = activeGame === 'prism-breaker';
     const gameUrl = isPrismBreaker
       ? PRISM_BREAKER_GAME_URL
@@ -677,10 +674,7 @@ export default function GameHub() {
                 fill="#a855f7"
                 fillOpacity=".8"
               />
-              <path
-                d="M180 18L194 35L180 52L166 35L180 18Z"
-                fill="#fbbf24"
-              />
+              <path d="M180 18L194 35L180 52L166 35L180 18Z" fill="#fbbf24" />
               <circle cx="55" cy="108" r="7" fill="#f43f5e" />
               <circle cx="305" cy="108" r="7" fill="#10b981" />
             </svg>
@@ -735,24 +729,15 @@ export default function GameHub() {
                 fill="#fdfaf3"
                 fillOpacity=".96"
               />
-              <path
-                d="M112 10H180V75H112V10Z"
-                fill="#e63946"
-              />
-              <path
-                d="M180 10H248V75H180V10Z"
-                fill="#2a9d5c"
-              />
-              <path
-                d="M112 75H180V140H112V75Z"
-                fill="#2b7de9"
-              />
-              <path
-                d="M180 75H248V140H180V75Z"
-                fill="#f4b41a"
-              />
+              <path d="M112 10H180V75H112V10Z" fill="#e63946" />
+              <path d="M180 10H248V75H180V10Z" fill="#2a9d5c" />
+              <path d="M112 75H180V140H112V75Z" fill="#2b7de9" />
+              <path d="M180 75H248V140H180V75Z" fill="#f4b41a" />
               <rect x="145" y="42" width="70" height="66" rx="4" fill="#fff" />
-              <path d="M180 75L145 42V108L180 75L215 108V42L180 75Z" fill="#fdfaf3" />
+              <path
+                d="M180 75L145 42V108L180 75L215 108V42L180 75Z"
+                fill="#fdfaf3"
+              />
               <circle cx="131" cy="29" r="8" fill="#fff" />
               <circle cx="229" cy="29" r="8" fill="#fff" />
               <circle cx="131" cy="121" r="8" fill="#fff" />
@@ -769,8 +754,8 @@ export default function GameHub() {
             </span>
             <strong style={titleStyle}>Ludo Royale</strong>
             <span className="play-game-description" style={mutedStyle}>
-              Play the classic board game with friends locally or challenge
-              CPU opponents.
+              Play the classic board game with friends locally or challenge CPU
+              opponents.
             </span>
             <span className="play-game-card-footer" style={footerStyle}>
               <span>START A MATCH</span>
