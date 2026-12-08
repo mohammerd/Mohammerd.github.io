@@ -6,7 +6,7 @@ import { collectionPageNode, sectionPageNodes } from '@/lib/schema';
 
 const PAGE_TITLE = 'Play';
 const DESCRIPTION =
-  'Play AgroGuardAI, a hands-on farming simulation, or Snake, a modern arcade classic. Both run in your browser without an account.';
+  'Play AgroGuardAI, Snake, PRISM BREAKER: Overdrive, and Ludo Royale. Four browser-based games, with no account required.';
 
 export const metadata = createPageMetadata({
   title: PAGE_TITLE,
@@ -30,8 +30,8 @@ export default function PlayPage() {
           <p className="play-eyebrow">INTERACTIVE PLAYGROUND / 001</p>
           <h1 className="page-title">{PAGE_TITLE}</h1>
           <p className="page-subtitle">
-            Two browser-based games. Run a working farm or play an arcade
-            classic, all without creating an account.
+            Four browser-based games. Run a farm, play an arcade classic,
+            break prism bricks, or race tokens around a Ludo board.
           </p>
         </header>
 
