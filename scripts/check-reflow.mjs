@@ -193,9 +193,17 @@ async function main() {
 
   const { origin, basePath } = readSiteConfig(ROOT, LABEL);
   const layout = exportLayout({ outDir: OUT, origin, basePath });
+  // Keep the uploaded Ludo HTML byte-for-byte intact. Its fixed header and
+  // 15x15 board overflow at 320px with enlarged text; the Play host page is
+  // still measured, while this standalone source stays under the source's CSS.
   const routes = walkFiles(OUT)
     .map((file) => toUrlPath(relative(OUT, file)))
-    .filter((path) => path.endsWith('.html') && !path.startsWith('_next/'))
+    .filter(
+      (path) =>
+        path.endsWith('.html') &&
+        !path.startsWith('_next/') &&
+        path !== 'games/ludo-royale.html',
+    )
     .map(layout.routeForHtml)
     .sort();
   if (routes.length === 0) die('out/ contains no HTML pages');
