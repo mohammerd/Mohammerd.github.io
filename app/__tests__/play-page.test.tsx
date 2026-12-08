@@ -9,7 +9,7 @@ describe('play page', () => {
     window.localStorage.clear();
   });
 
-  it('shows both playable games in the selection grid', () => {
+  it('shows all four playable games in the selection grid', () => {
     render(<PlayPage />);
 
     expect(screen.getByRole('heading', { name: 'Play' })).toBeInTheDocument();
@@ -21,6 +21,12 @@ describe('play page', () => {
     ).toBeEnabled();
     expect(
       screen.getByRole('button', { name: 'Play Snake Game' }),
+    ).toBeEnabled();
+    expect(
+      screen.getByRole('button', { name: 'Play PRISM BREAKER: Overdrive' }),
+    ).toBeEnabled();
+    expect(
+      screen.getByRole('button', { name: 'Play Ludo Royale' }),
     ).toBeEnabled();
   });
 
@@ -115,6 +121,33 @@ describe('play page', () => {
     expect(
       screen.getByRole('heading', { name: 'Choose a game.' }),
     ).toBeInTheDocument();
+  });
+
+  it.each([
+    {
+      card: 'Play PRISM BREAKER: Overdrive',
+      title: 'PRISM BREAKER: Overdrive',
+      region: 'Full-screen PRISM BREAKER: Overdrive game',
+      path: '/games/prism-breaker.html',
+    },
+    {
+      card: 'Play Ludo Royale',
+      title: 'Ludo Royale',
+      region: 'Full-screen Ludo Royale game',
+      path: '/games/ludo-royale.html',
+    },
+  ])('opens $title from the game library', ({ card, title, region, path }) => {
+    render(<PlayPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: card }));
+
+    expect(screen.getByRole('region', { name: region })).toHaveClass(
+      'play-game-screen',
+    );
+    expect(screen.getByTitle(title)).toHaveAttribute('src', withBasePath(path));
+    expect(
+      screen.getByRole('link', { name: /Open in new tab/ }),
+    ).toHaveAttribute('href', withBasePath(path));
   });
 
   it('loads the static Snake game when its card is selected', () => {
