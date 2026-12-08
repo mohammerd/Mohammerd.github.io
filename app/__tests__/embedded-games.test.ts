@@ -34,11 +34,11 @@ it('does not rewrite the HUD on every PRISM BREAKER animation frame', () => {
   expect(updateEnd).toBeGreaterThan(updateStart);
 
   const updateSource = prismHtml.slice(updateStart, updateEnd);
-  const finalStatements = updateSource.trimEnd().split('\\n').slice(-2).join('\\n');
+  const finalStatements = updateSource.trimEnd().split('\n').slice(-2).join('\\n');
 
-  expect(finalStatements).not.toMatch(/updateHUD\\(\\)/);
-  expect(prismHtml).not.toMatch(/hudLives\\.innerHTML\\s*=/);
-  expect(prismHtml).toMatch(/while \\(hudLives\\.children\\.length < 3\\)/);
+  expect(finalStatements).not.toMatch(/updateHUD\(\)/);
+  expect(prismHtml).not.toMatch(/hudLives\.innerHTML\s*=/);
+  expect(prismHtml).toMatch(/while \(hudLives\.children\.length < 3\)/);
 });
 
 describe.each(games)('$name loading behaviour', ({ file }) => {
