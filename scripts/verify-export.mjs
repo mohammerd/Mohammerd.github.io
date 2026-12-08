@@ -86,16 +86,19 @@ function throughPagesAlias(url) {
   return new URL(`${siteUrlForRoute(rest)}${url.search}${url.hash}`);
 }
 
-// The embedded Snake game is a standalone static app, not a content page
-// in the personal site's page graph or sitemap. Validate its bundle separately
-// while keeping its HTML out of the site's canonical/SEO page checks.
-const SNAKE_GAME_INDEX = join(OUT, 'Snakegame', 'index.html');
+// These static games are standalone documents, not content pages in the
+// personal site's page graph or sitemap. Keep their HTML out of the site's
+// canonical/SEO checks; check-reflow still visits each exported HTML document.
+const STANDALONE_GAME_PREFIXES = ['Snakegame/', 'games/'];
 const pages = walkFiles(OUT).filter((path) => {
   const relativePath = toUrlPath(relative(OUT, path));
   return (
-    relativePath.endsWith('.html') && !relativePath.startsWith('Snakegame/')
+    relativePath.endsWith('.html') &&
+    !STANDALONE_GAME_PREFIXES.some((prefix) => relativePath.startsWith(prefix))
   );
 });
+
+const SNAKE_GAME_INDEX = join(OUT, 'Snakegame', 'index.html');
 
 if (existsSync(SNAKE_GAME_INDEX)) {
   const snakeHtml = readFileSync(SNAKE_GAME_INDEX, 'utf8');

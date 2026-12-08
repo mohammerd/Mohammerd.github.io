@@ -5,9 +5,11 @@ import { useEffect, useRef, useState } from 'react';
 import { withBasePath } from '@/lib/utils';
 import HarvestRushGame from './HarvestRushGame';
 
-type GameId = 'agroguardai-farm' | 'snake';
+type GameId = 'agroguardai-farm' | 'snake' | 'prism-breaker' | 'ludo-royale';
 
 const SNAKE_GAME_URL = withBasePath('/Snakegame/');
+const PRISM_BREAKER_GAME_URL = withBasePath('/games/prism-breaker.html');
+const LUDO_ROYALE_GAME_URL = withBasePath('/games/ludo-royale.html');
 const monoStyle = {
   fontFamily: 'var(--font-mono)',
   fontSize: 'var(--text-xs)',
@@ -49,6 +51,16 @@ const snakeArtStyle = {
   background:
     'radial-gradient(circle at 82% 18%, rgba(110,231,183,.18), transparent 34%), linear-gradient(135deg,#071a16,#102c23 58%,#071b15)',
   color: '#d8f5df',
+} as const;
+const prismBreakerArtStyle = {
+  background:
+    'radial-gradient(circle at 82% 20%, rgba(34,211,238,.2), transparent 34%), linear-gradient(135deg,#080d20,#17213d 58%,#21113a)',
+  color: '#e0f7ff',
+} as const;
+const ludoRoyaleArtStyle = {
+  background:
+    'radial-gradient(circle at 82% 18%, rgba(244,180,26,.2), transparent 34%), linear-gradient(135deg,#3e2513,#69442a 58%,#342015)',
+  color: '#fff0ce',
 } as const;
 const gameGridStyle = {
   display: 'grid',
@@ -389,6 +401,68 @@ export default function GameHub() {
     );
   }
 
+  if (activeGame === 'prism-breaker' || activeGame === 'ludo-royale') {
+    const isPrismBreaker = activeGame === 'prism-breaker';
+    const gameUrl = isPrismBreaker
+      ? PRISM_BREAKER_GAME_URL
+      : LUDO_ROYALE_GAME_URL;
+    const gameTitle = isPrismBreaker
+      ? 'PRISM BREAKER: Overdrive'
+      : 'Ludo Royale';
+    const gameNumber = isPrismBreaker ? '03' : '04';
+
+    return (
+      <div
+        ref={screenRef}
+        className="play-game-screen"
+        style={gameScreenStyle}
+        role="region"
+        aria-label={`Full-screen ${gameTitle} game`}
+      >
+        {renderScreenHeader(gameNumber, gameTitle)}
+        <div
+          className="play-game-screen-content"
+          style={gameScreenContentStyle}
+        >
+          <div className="play-active-game" style={activeGameFrameStyle}>
+            <section
+              className="snake-game-embed"
+              style={snakeGameEmbedStyle}
+              aria-label={`${gameTitle} game`}
+            >
+              <div
+                className="snake-game-embed-heading"
+                style={embedHeaderStyle}
+              >
+                <p style={embedParagraphStyle}>
+                  {isPrismBreaker
+                    ? 'Shatter luminous prism matrices, build combos, and use Chrono-Slow to make precision shots.'
+                    : 'Play Ludo Royale with local players or CPU opponents. Choose your players and start a match.'}
+                </p>
+                <a
+                  href={gameUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={openGameLinkStyle}
+                >
+                  Open in new tab <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <iframe
+                className="snake-game-frame"
+                style={snakeGameFrameStyle}
+                src={gameUrl}
+                title={gameTitle}
+                loading="eager"
+                allow="autoplay"
+              />
+            </section>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <section
       className="play-game-selection"
@@ -398,18 +472,18 @@ export default function GameHub() {
       <div className="section-header">
         <div>
           <p className="play-section-kicker" style={sectionKickerStyle}>
-            THE GAME LIBRARY / 02 GAMES
+            THE GAME LIBRARY / 04 GAMES
           </p>
           <h2 id="play-game-selection-title" className="section-heading">
             Choose a game.
           </h2>
           <p style={{ ...mutedStyle, margin: 0 }}>
-            Two different challenges. No account, installation, or subscription
+            Four different challenges. No account, installation, or subscription
             required.
           </p>
         </div>
         <span className="play-library-count" style={libraryCountStyle}>
-          02 <small style={libraryCountLabelStyle}>GAMES</small>
+          04 <small style={libraryCountLabelStyle}>GAMES</small>
         </span>
       </div>
 
@@ -562,11 +636,138 @@ export default function GameHub() {
             </span>
           </span>
         </button>
+
+        <button
+          type="button"
+          className="button button-secondary play-game-card"
+          style={gameCardStyle}
+          onClick={() => setActiveGame('prism-breaker')}
+          aria-label="Play PRISM BREAKER: Overdrive"
+        >
+          <span
+            className="play-game-art play-game-art--prism-breaker"
+            style={{ ...gameArtStyle, ...prismBreakerArtStyle }}
+            aria-hidden="true"
+          >
+            <span className="play-game-art-topline" style={artLabelStyle}>
+              03 / TACTICAL ARCADE
+            </span>
+            <svg
+              viewBox="0 0 360 150"
+              fill="none"
+              role="presentation"
+              style={gameArtSvgStyle}
+            >
+              <path
+                d="M28 28H332V122H28V28Z"
+                stroke="currentColor"
+                strokeOpacity=".2"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M48 50H104V68H48V50ZM112 50H168V68H112V50ZM176 50H232V68H176V50ZM240 50H296V68H240V50Z"
+                fill="#22d3ee"
+                fillOpacity=".75"
+              />
+              <path
+                d="M80 78H136V96H80V78ZM144 78H200V96H144V78ZM208 78H264V96H208V78Z"
+                fill="#a855f7"
+                fillOpacity=".8"
+              />
+              <path d="M180 18L194 35L180 52L166 35L180 18Z" fill="#fbbf24" />
+              <circle cx="55" cy="108" r="7" fill="#f43f5e" />
+              <circle cx="305" cy="108" r="7" fill="#10b981" />
+            </svg>
+            <span className="play-game-art-bottomline" style={artLabelStyle}>
+              SHATTER / COMBO / OVERDRIVE
+            </span>
+          </span>
+          <span className="play-game-card-body" style={cardBodyStyle}>
+            <span className="play-game-card-meta" style={metaStyle}>
+              <span>TACTICAL ARCADE</span>
+              <span>CHRONO-SLOW</span>
+            </span>
+            <strong style={titleStyle}>PRISM BREAKER: Overdrive</strong>
+            <span className="play-game-description" style={mutedStyle}>
+              Shatter prism bricks, chain combos, collect power-ups, and bend
+              time with Chrono-Slow.
+            </span>
+            <span className="play-game-card-footer" style={footerStyle}>
+              <span>ENTER OVERDRIVE</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="button button-secondary play-game-card"
+          style={gameCardStyle}
+          onClick={() => setActiveGame('ludo-royale')}
+          aria-label="Play Ludo Royale"
+        >
+          <span
+            className="play-game-art play-game-art--ludo-royale"
+            style={{ ...gameArtStyle, ...ludoRoyaleArtStyle }}
+            aria-hidden="true"
+          >
+            <span className="play-game-art-topline" style={artLabelStyle}>
+              04 / CLASSIC TABLETOP
+            </span>
+            <svg
+              viewBox="0 0 360 150"
+              fill="none"
+              role="presentation"
+              style={gameArtSvgStyle}
+            >
+              <rect
+                x="112"
+                y="10"
+                width="136"
+                height="130"
+                rx="9"
+                fill="#fdfaf3"
+                fillOpacity=".96"
+              />
+              <path d="M112 10H180V75H112V10Z" fill="#e63946" />
+              <path d="M180 10H248V75H180V10Z" fill="#2a9d5c" />
+              <path d="M112 75H180V140H112V75Z" fill="#2b7de9" />
+              <path d="M180 75H248V140H180V75Z" fill="#f4b41a" />
+              <rect x="145" y="42" width="70" height="66" rx="4" fill="#fff" />
+              <path
+                d="M180 75L145 42V108L180 75L215 108V42L180 75Z"
+                fill="#fdfaf3"
+              />
+              <circle cx="131" cy="29" r="8" fill="#fff" />
+              <circle cx="229" cy="29" r="8" fill="#fff" />
+              <circle cx="131" cy="121" r="8" fill="#fff" />
+              <circle cx="229" cy="121" r="8" fill="#fff" />
+            </svg>
+            <span className="play-game-art-bottomline" style={artLabelStyle}>
+              ROLL / RACE / REACH HOME
+            </span>
+          </span>
+          <span className="play-game-card-body" style={cardBodyStyle}>
+            <span className="play-game-card-meta" style={metaStyle}>
+              <span>TABLETOP</span>
+              <span>2–4 PLAYERS</span>
+            </span>
+            <strong style={titleStyle}>Ludo Royale</strong>
+            <span className="play-game-description" style={mutedStyle}>
+              Play the classic board game with friends locally or challenge CPU
+              opponents.
+            </span>
+            <span className="play-game-card-footer" style={footerStyle}>
+              <span>START A MATCH</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </span>
+        </button>
       </div>
 
       <p className="play-library-note" style={libraryNoteStyle}>
-        Both games run without accounts or subscriptions. Progress is stored
-        locally in your browser.
+        All four games run in your browser without an account, installation, or
+        subscription.
       </p>
     </section>
   );
