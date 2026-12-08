@@ -24,7 +24,9 @@ it('keeps PRISM BREAKER rendering within a mobile performance budget', () => {
   expect(prismHtml).toMatch(/maxParticles: LOW_POWER_DEVICE \? 140 : 360/);
   expect(prismHtml).toMatch(/trailLength: LOW_POWER_DEVICE \? 6 : 12/);
   expect(prismHtml).toMatch(/ctx\.shadowBlur = LOW_POWER_DEVICE \? 0/);
-  expect(prismHtml).toMatch(/getContext\('2d', \{ alpha: false, desynchronized: true \}\)/);
+  expect(prismHtml).toMatch(
+    /getContext\('2d', \{ alpha: false, desynchronized: true \}\)/,
+  );
 });
 
 it('does not rewrite the HUD on every PRISM BREAKER animation frame', () => {
@@ -34,7 +36,11 @@ it('does not rewrite the HUD on every PRISM BREAKER animation frame', () => {
   expect(updateEnd).toBeGreaterThan(updateStart);
 
   const updateSource = prismHtml.slice(updateStart, updateEnd);
-  const finalStatements = updateSource.trimEnd().split('\n').slice(-2).join('\n');
+  const finalStatements = updateSource
+    .trimEnd()
+    .split('\n')
+    .slice(-2)
+    .join('\n');
 
   expect(finalStatements).not.toMatch(/updateHUD\(\)/);
   expect(prismHtml).not.toMatch(/hudLives\.innerHTML\s*=/);
