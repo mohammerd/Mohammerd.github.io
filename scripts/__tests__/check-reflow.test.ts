@@ -66,4 +66,22 @@ describe.skipIf(!runs)('check-reflow', () => {
     );
     expect(run.status).toBe(1);
   }, 90_000);
-});
+
+  it('does not reflow-check the unchanged standalone Ludo source document', () => {
+    const root = fixture('/repo', {
+      'index.html': page('<p>Fits at every size.</p>'),
+      'games/ludo-royale.html': page(
+        '<div class="spacer" style="width: 40rem; height: 1rem"></div>',
+      ),
+    });
+
+    const run = spawnSync(process.execPath, [checker], {
+      cwd: root,
+      encoding: 'utf8',
+      timeout: 60_000,
+    });
+
+    expect(run.stderr).not.toContain('page view(s) wider than the viewport');
+    expect(run.status).toBe(0);
+  }, 90_000);
+  });
