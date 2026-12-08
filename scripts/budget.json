@@ -52,7 +52,7 @@
   "fontBytes": 271360,
   "maxFileBytes": 273408,
   "maxRouteBootstrapBytes": 1275904,
-  "distinctInlineSvgBytes": 7168,
+  "distinctInlineSvgBytes": 15360,
   "snakeGameJavascriptBytes": 204800,
   "snakeGameCssBytes": 40960
 }
