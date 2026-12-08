@@ -12,8 +12,10 @@ describe.each(games)('$name loading behaviour', ({ file }) => {
   const html = readFileSync(join(process.cwd(), 'public', 'games', file), 'utf8');
 
   it('does not block HTML parsing on third-party scripts', () => {
-    const externalScripts =
-      html.match(/<script\b(?=[^>]*\bsrc=["']https?:\/\//[^>]*>/gi) ?? [];
+    const scriptTags = html.match(/<script\b[^>]*>/gi) ?? [];
+    const externalScripts = scriptTags.filter((tag) =>
+      /\bsrc=["']https?:\/\//i.test(tag),
+    );
 
     expect(externalScripts.length).toBeGreaterThan(0);
     expect(externalScripts.every((tag) => /\b(?:async|defer)\b/i.test(tag))).toBe(
@@ -22,12 +24,15 @@ describe.each(games)('$name loading behaviour', ({ file }) => {
   });
 
   it('loads remote fonts without blocking the first paint', () => {
-    const fontStylesheet = html.match(
-      /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']https:\/\/fonts\.googleapis\.com)[^>]*>/i,
-    )?.[0];
+    const linkTags = html.match(/<link\b[^>]*>/gi) ?? [];
+    const fontStylesheets = linkTags.filter(
+      (tag) =>
+        /\brel=["']stylesheet["']/i.test(tag) &&
+        /\bhref=["']https:\/\/fonts\.googleapis\.com/i.test(tag),
+    );
 
-    expect(fontStylesheet).toBeDefined();
-    expect(fontStylesheet).toMatch(/\bmedia=["']print["']/i);
-    expect(fontStylesheet).toMatch(/\bonload=["']this\.media='all'["']/i);
+    expect(fontStylesheets).toHaveLength(1);
+    expect(fontStylesheets[0]).toMatch(/\bmedia=["']print["']/i);
+    expect(fontStylesheets[0]).toMatch(/\bonload=["']this\.media='all'["']/i);
   });
 });
