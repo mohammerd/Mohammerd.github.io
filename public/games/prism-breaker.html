@@ -2109,7 +2109,7 @@
       });
 
       // =======================================================================
-      // 12. MAIN ANIMATION LOOP (Starts on window.onload)
+      // 12. MAIN ANIMATION LOOP (Starts when the DOM is ready)
       // =======================================================================
       let lastTimestamp = 0;
 
@@ -2125,14 +2125,21 @@
         requestAnimationFrame(gameLoop);
       }
 
-      window.onload = function () {
+      function bootGame() {
         initStars();
         loadBestScore();
         updateHUD();
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
         requestAnimationFrame(gameLoop);
-      };
+      }
+
+      // The animation loop must not wait for remote fonts or optional audio.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootGame, { once: true });
+      } else {
+        bootGame();
+      }
     })();
   </script>
 </body>
