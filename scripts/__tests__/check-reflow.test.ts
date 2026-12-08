@@ -84,4 +84,4 @@ describe.skipIf(!runs)('check-reflow', () => {
     expect(run.stderr).not.toContain('page view(s) wider than the viewport');
     expect(run.status).toBe(0);
   }, 90_000);
-  });
+});
