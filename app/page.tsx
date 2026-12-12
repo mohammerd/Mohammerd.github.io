@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import HarvestRushGame from '@/components/Play/HarvestRushGame';
 import Entry from '@/components/Projects/Entry';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
@@ -87,26 +86,6 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
-      </section>
-      <section
-        className="home-writing home-play"
-        aria-labelledby="home-play-title"
-      >
-        <div className="home-writing-header home-play-header">
-          <p className="home-play-kicker">FARM SIMULATOR / 001</p>
-          <h2 id="home-play-title" className="section-heading">
-            AgroGuardAI
-          </h2>
-          <p className="home-play-summary">
-            Walk your land, prepare the soil, plant crops, water them, and
-            harvest what you grow. Build a working farm directly in your
-            browser.
-          </p>
-          <Link href="/play/" className="home-writing-all">
-            Game details <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <HarvestRushGame />
       </section>
       {latestWriting.length > 0 && (
         <section className="home-writing" aria-labelledby="home-writing-title">
