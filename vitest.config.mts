@@ -13,7 +13,7 @@ export default defineConfig({
     env: { TZ: 'America/Los_Angeles' },
     setupFiles: ['./vitest.setup.tsx'],
     include: ['**/__tests__/**/*.{ts,tsx}', '**/*.{test,spec}.{ts,tsx}'],
-    exclude: ['node_modules', '.next', 'out'],
+    exclude: ['node_modules', '.next', 'out', 'archive'],
     sequence: {
       shuffle: true,
     },
