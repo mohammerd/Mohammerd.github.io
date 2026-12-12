@@ -451,8 +451,8 @@ export default function GameHub() {
             Choose a game.
           </h2>
           <p style={{ ...mutedStyle, margin: 0 }}>
-            Three different challenges. No account, installation, or subscription
-            required.
+            Three different challenges. No account, installation, or
+            subscription required.
           </p>
         </div>
         <span className="play-library-count" style={libraryCountStyle}>

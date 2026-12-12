@@ -30,8 +30,8 @@ export default function PlayPage() {
           <p className="play-eyebrow">INTERACTIVE PLAYGROUND / 001</p>
           <h1 className="page-title">{PAGE_TITLE}</h1>
           <p className="page-subtitle">
-            Three browser-based games. Play an arcade classic, break prism bricks, or
-            race tokens around a Ludo board.
+            Three browser-based games. Play an arcade classic, break prism
+            bricks, or race tokens around a Ludo board.
           </p>
         </header>
 
