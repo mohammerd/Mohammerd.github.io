@@ -18,19 +18,21 @@ describe('homepage', () => {
     }
   });
 
-  it('embeds the playable AgroGuardAI farm and keeps its dedicated page', () => {
+  it('keeps the homepage focused on projects without embedding the farm game', () => {
     render(<HomePage />);
 
     expect(
-      screen.getByRole('heading', { name: 'AgroGuardAI', level: 2 }),
+      screen.getByRole('link', { name: 'Read more about AgroGuardAI' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('region', { name: 'AgroGuardAI farm simulator' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Dig Plot 6/ })).toBeEnabled();
+      screen.queryByRole('heading', { name: 'Build a working farm.' }),
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: /Game details/ }).getAttribute('href'),
-    ).toMatch(/\/play\/?$/);
+      screen.queryByRole('region', { name: 'AgroGuardAI farm simulator' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /Game details/ }),
+    ).not.toBeInTheDocument();
   });
 
   it('features the newest essay and links to the full writing register', () => {
