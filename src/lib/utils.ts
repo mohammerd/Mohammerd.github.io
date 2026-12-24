@@ -24,7 +24,7 @@ export const SITE_IMAGE_DIMENSIONS = {
 } as const;
 
 export const SITE_DESCRIPTION =
-  'Muhammad Zakari is a student and independent AI safety researcher exploring agricultural AI, multilingual systems, and the control of autonomous AI agents.';
+  'Muhammad Zakari is a software engineering student and independent AI safety researcher building projects in agricultural AI and robotics, AI control, quantitative investing, and personal AI.';
 
 export const MAX_COMPETENCY = 5;
 
