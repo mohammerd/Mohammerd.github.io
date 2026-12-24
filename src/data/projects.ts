@@ -110,7 +110,8 @@ export const projects: Project[] = [
     title: 'Atlas Quant',
     subtitle: 'AI-native quantitative research & portfolio intelligence',
     desc: 'An independent project connecting market data, quantitative experiments, portfolio analysis, deterministic risk controls, and a governed path toward automated investing.',
-    stage: 'Research foundation implemented; account connectivity and execution integration in progress',
+    stage:
+      'Research foundation implemented; account connectivity and execution integration in progress',
     sections: [
       {
         heading: 'The idea',
