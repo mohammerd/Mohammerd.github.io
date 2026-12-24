@@ -29,7 +29,7 @@ export async function generateMetadata({
   return createPageMetadata({
     title: project.title,
     description: project.desc,
-    path: '/projects/' + project.slug + '/',
+    path: `/projects/${project.slug}/`,
   });
 }
 
