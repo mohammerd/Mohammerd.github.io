@@ -48,7 +48,9 @@ describe('project register', () => {
   it('keeps project maturity and external-link availability explicit', () => {
     expect(getProject('agroguardai')?.stage).toMatch(/chatbot prototype/i);
     expect(getProject('hypervisor-zero')?.stage).toMatch(/prototype/i);
-    expect(getProject('atlas-quant')?.stage).toMatch(/research foundation implemented/i);
+    expect(getProject('atlas-quant')?.stage).toMatch(
+      /research foundation implemented/i,
+    );
     expect(getProject('salsabil')?.stage).toMatch(/early development/i);
     expect(getProject('atlas-quant')?.links).toBeUndefined();
     expect(getProject('salsabil')?.links).toBeUndefined();
