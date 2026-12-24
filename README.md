@@ -7,8 +7,9 @@ The site is built with Next.js, React, TypeScript, and Tailwind CSS, and is publ
 ## What the site contains
 
 - An introduction and background.
-- Research and project pages for AgroGuardAI, Hypervisor-Zero, and AgroMind.
-- A Writing section for future essays, research notes, and project updates.
+- Independent project pages for AgroGuardAI, Hypervisor-Zero, Atlas Quant, and Salsabil.
+- AgroGuardAI's agricultural chatbot and agrobotics work presented as one initiative.
+- A Writing section for essays, research notes, and project updates.
 - Contact links for GitHub, X, Instagram, LinkedIn, and email.
 
 ## Development
