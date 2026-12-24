@@ -15,7 +15,9 @@ describe('project entry', () => {
     expect(link.getAttribute('href')).toMatch(/\/projects\/agroguardai\/?$/);
     expect(link).toHaveTextContent('AgroGuardAI');
     expect(link).toHaveTextContent('Agricultural AI & agrobotics');
-    expect(link).toHaveTextContent(/Building agricultural AI and robotics for farmers/);
+    expect(link).toHaveTextContent(
+      /Building agricultural AI and robotics for farmers/,
+    );
   });
 
   it('uses each project slug, rather than sending every card to one page', () => {
