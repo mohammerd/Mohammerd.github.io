@@ -3,13 +3,18 @@ export interface ProjectSection {
   paragraphs: string[];
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
   subtitle: string;
   desc: string;
   stage: string;
-  link: string;
+  links?: ProjectLink[];
   image?: string;
   sections: ProjectSection[];
 }
@@ -18,36 +23,46 @@ export const projects: Project[] = [
   {
     slug: 'agroguardai',
     title: 'AgroGuardAI',
-    subtitle: 'Agricultural AI safety research',
-    desc: 'Researching how AI systems can better understand local agriculture, languages, and farming conditions — and provide safer, more grounded support.',
-    stage: 'Early research and dataset development',
-    link: 'https://agroguardai.com',
+    subtitle: 'Agricultural AI & agrobotics',
+    desc: 'Building agricultural AI and robotics for farmers: a multilingual farming assistant, more reliable crop guidance, and a longer-term path to intelligent field operations.',
+    stage: 'Farmer chatbot prototype and agricultural robotics research',
+    links: [
+      { label: 'Visit website', url: 'https://agroguardai.com' },
+      { label: 'Open farmer chatbot', url: 'https://chat.agroguardai.com' },
+    ],
     sections: [
       {
-        heading: 'Why this project exists',
+        heading: 'Why I started AgroGuardAI',
         paragraphs: [
-          'General-purpose AI systems can produce confident but inaccurate answers when asked agricultural questions. That becomes especially serious when advice concerns crop disease, pesticide application, chemical handling, soil treatment, or other decisions that affect a farmer’s livelihood and the surrounding environment.',
-          'A model may also misunderstand a farmer’s language, local crop variety, growing conditions, or the context behind a question. A fluent answer is not necessarily a safe or useful agricultural answer.',
+          'I grew up around farming and saw how pests and crop diseases can damage a farmer’s work and livelihood. I started by building a farmer-facing agricultural chatbot and testing it with farmers. That early work exposed problems that matter in real decisions: local-language misunderstandings, hallucinated answers, incorrect pest or disease identification, and advice that was not sufficiently grounded in local conditions.',
+          'Those lessons changed the direction of the project. A useful agricultural AI system needs more than a fluent chatbot. It needs reliable agricultural context, careful evaluation, clear uncertainty handling, and safeguards around recommendations that could affect crops, people, and the environment.',
         ],
       },
       {
-        heading: 'The mission',
+        heading: 'The agricultural AI platform',
         paragraphs: [
-          'AgroGuardAI is an AI safety research initiative focused on building a stronger agricultural context for AI systems. The long-term goal is to help AI understand local farming practices, African languages, crops, pests and diseases, soil conditions, and weather-related context before it gives guidance.',
-          'The project aims to make agricultural AI more useful to farmers while reducing hallucinations and unsafe recommendations. It places particular emphasis on knowing when information is uncertain, avoiding unsupported chemical advice, and directing users toward qualified agricultural support when a question requires expert judgement.',
+          'The software side of AgroGuardAI is developing a farmer-facing assistant alongside the research and data foundation behind it. The chatbot is part of AgroGuardAI, not a separate project. Its current language focus is Hausa, Yoruba, and Nigerian English, with the aim of making practical agricultural information easier to access for farmers who are often underserved by digital tools and formal extension services.',
+          'The assistant is being improved through farmer feedback, better local agricultural context, and work on retrieval and model adaptation. The goal is to help farmers describe crop problems, ask follow-up questions, and receive clearer, more relevant guidance while making uncertainty visible and avoiding unsupported recommendations. The chatbot is a prototype and does not replace an agronomist or agricultural extension officer.',
         ],
       },
       {
-        heading: 'Research direction',
+        heading: 'Agrobotics and field intelligence',
         paragraphs: [
-          'Current work includes building and evaluating an agricultural question-and-answer dataset covering 25 crops and eight Nigerian languages: Hausa, Yoruba, Igbo, Fulfulde, Kanuri, Tiv, Ibibio, and Nigerian Pidgin. The first research collection contains 1,004 question-and-answer pairs and is being used as a starting point for model adaptation and safety evaluation.',
-          'The broader research direction includes multilingual understanding, crop and disease knowledge, pest management, soil nutrition, safer chemical-use guidance, and better use of local environmental and weather context. Expert agronomist and native-speaker review are important parts of the validation work.',
+          'The robotics direction is the other major part of AgroGuardAI. I am exploring how drones and ground robots could help move agricultural intelligence from a conversation on a phone into the field. The planned progression starts with scouting drones that can collect field imagery and help identify crop-health issues, pests, diseases, and weeds.',
+          'Further work may include targeted spraying systems and ground rovers for closer inspection and field operations. These are development goals, not claims that a fleet of autonomous agricultural robots is already deployed. The work will need practical field testing, reliable perception, safe operation, and components that can be maintained locally.',
         ],
       },
       {
-        heading: 'What AgroGuardAI is — and is not',
+        heading: 'Research and validation',
         paragraphs: [
-          'AgroGuardAI is the research and technology foundation for agricultural AI products. It is still an early-stage research effort; the dataset and evaluation work are being developed. The project does not claim that a model can replace an agronomist, extension officer, or local agricultural expert.',
+          'The research work focuses on improving agricultural understanding across local languages, crops, pests and diseases, soil conditions, and relevant environmental context. Dataset quality, source traceability, native-speaker input, and agricultural expert review are important because incorrect guidance can have real consequences.',
+          'Farmer feedback is used to identify where the system misunderstands questions or produces weak answers. The next iterations focus on improving the evidence available to the assistant, testing its responses against realistic farming questions, and making it more careful when the available information is incomplete.',
+        ],
+      },
+      {
+        heading: 'Current stage',
+        paragraphs: [
+          'AgroGuardAI is an early-stage, independently built initiative. The chatbot prototype and agricultural AI research are being developed alongside the longer-term agrobotics direction. The two tracks share one purpose: make agricultural technology more useful in the conditions farmers actually work in, while being honest about what the systems can and cannot do.',
         ],
       },
     ],
@@ -58,7 +73,7 @@ export const projects: Project[] = [
     subtitle: 'AI control efficacy research',
     desc: 'An open-source research effort exploring how to test whether autonomous AI agents can be monitored, constrained, and reliably interrupted.',
     stage: 'Research and prototype development',
-    link: 'https://hypervisorzero.xyz',
+    links: [{ label: 'Visit website', url: 'https://hypervisorzero.xyz' }],
     image: '/images/projects/hypervisor-zero.webp',
     sections: [
       {
@@ -91,32 +106,89 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'agromind',
-    title: 'AgroMind',
-    subtitle: 'Farmer-facing agricultural AI assistant',
-    desc: 'A planned multilingual consumer chatbot designed to bring AgroGuardAI’s agricultural knowledge and safety work into a simple farmer-facing experience.',
-    stage: 'Product development direction',
-    link: 'https://agromind.chat',
+    slug: 'atlas-quant',
+    title: 'Atlas Quant',
+    subtitle: 'AI-native quantitative research & portfolio intelligence',
+    desc: 'An independent project connecting market data, quantitative experiments, portfolio analysis, deterministic risk controls, and a governed path toward automated investing.',
+    stage:
+      'Research foundation implemented; account connectivity and execution integration in progress',
     sections: [
       {
         heading: 'The idea',
         paragraphs: [
-          'AgroMind is the farmer-facing product being developed on top of the AgroGuardAI ecosystem. The idea is to make agricultural knowledge easier to access through a simple assistant that farmers can interact with in languages they are comfortable using.',
-          'Rather than building another general-purpose chatbot and hoping it understands farming, AgroMind is intended to draw on the agricultural context and safety research developed through AgroGuardAI.',
+          'Atlas Quant is an independent project focused on the research and control infrastructure behind quantitative investing. Financial data, strategy research, backtesting, portfolio analysis, and trading systems are often split across disconnected tools. Atlas is designed to bring those stages into one reproducible environment.',
+          'The goal is not to ask an AI model what to buy and trust the answer. It is to build a system in which research hypotheses can be tested, assumptions can be inspected, risks can be evaluated, and important decisions can be traced to the evidence that produced them.',
         ],
       },
       {
-        heading: 'How farmers should be able to use it',
+        heading: 'Quantitative research engine',
         paragraphs: [
-          'The product direction is voice-first and multilingual, with text and voice conversations for asking practical farming questions. A farmer should be able to describe a crop problem naturally, ask follow-up questions, and receive guidance that takes local agricultural context into account.',
-          'The planned experience also includes image-based crop problem reporting, with richer visual or live-video context as a longer-term direction. These capabilities are intended to help the assistant understand what the farmer is describing, rather than relying only on a short text prompt.',
+          'The implemented research foundation includes market-data ingestion and validation, provenance manifests, CSV and Parquet pipelines, historical backtesting, portfolio research, LightGBM experiments, and walk-forward evaluation. Research runs can retain dataset identity, checksums, configuration, evaluation windows, and other information needed to reproduce an experiment.',
+          'US equities are the primary research workstream, while cryptocurrency spot data is another supported research area. A qualified, appropriately licensed US-equity data provider has not yet been approved, so data rights and completeness remain explicit research gates.',
         ],
       },
       {
-        heading: 'Why it belongs in the AgroGuardAI ecosystem',
+        heading: 'Six specialist agents',
         paragraphs: [
-          'AgroMind is the product layer; AgroGuardAI is the research and safety foundation. The goal is for improvements in language coverage, agricultural knowledge, uncertainty handling, and safer recommendations to inform the farmer-facing assistant.',
-          'AgroMind is still being developed. The capabilities described here are the product direction, not a statement that every feature is currently available or production-ready.',
+          'Atlas defines six specialist roles. Scout inspects approved datasets and market observations. Quant develops hypotheses and proposes bounded backtests. Research evaluates experiments. Trader can request historical crypto spot paper simulations. Portfolio analyses simulated balances, positions, and exposure. Audit checks recorded decisions and audit evidence.',
+          'These agents use restricted, registered tools. They do not have unrestricted filesystem, database, credential, or exchange access. They cannot approve their own research, change risk policy, or independently authorize live trading.',
+        ],
+      },
+      {
+        heading: 'Risk, control, and execution',
+        paragraphs: [
+          'A central architectural principle is the separation of AI reasoning from deterministic financial controls. Risk and policy engines evaluate the relevant evidence. The live-execution foundation includes order fingerprints, human-approval records, execution state management, a kill switch, and audit evidence.',
+          'The longer-term direction is mandate-bounded automation: a human would approve a fixed strategy version, instrument list, exposure and loss limits, and expiry. AI agents may analyse or propose changes, but they must not approve mandates or override deterministic controls.',
+        ],
+      },
+      {
+        heading: 'Current engineering status',
+        paragraphs: [
+          'The repository contains read-only Binance Spot and Bitget UTA V3 account clients, but neither exchange account has yet been connected and verified. These clients cannot submit or cancel orders. Persistent automated mandates, concrete venue order adapters, a separate live-account ledger, production credential management, and production authentication remain unfinished.',
+          'The research and paper-simulation foundations are implemented, but Atlas is not yet a production trading platform. Its dashboard is a local preview, all current portfolio fills are simulated, and there is no verified live-trading performance record. The current execution scope is cash-funded, long-only spot; leverage, margin, short selling, and derivatives are outside the current scope.',
+        ],
+      },
+      {
+        heading: 'Long-term direction',
+        paragraphs: [
+          'Atlas is being built toward a connected investment workflow: market data, research, strategy evaluation, portfolio intelligence, risk enforcement, and eventually controlled execution. The immediate priority is to validate the data and research pipeline, verify read-only exchange connectivity, and complete the operational controls before considering any real-money automation.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'salsabil',
+    title: 'Salsabil',
+    subtitle: 'Personal AI assistant',
+    desc: 'A planned personal assistant that turns important inbox items, opportunities, research, and school or project updates into timely briefings and urgent call alerts.',
+    stage: 'Early development and architecture',
+    sections: [
+      {
+        heading: 'The idea',
+        paragraphs: [
+          'Salsabil is a personal AI assistant I am developing to help keep important information from getting buried across inboxes, websites, research feeds, and project updates. The aim is to make the assistant useful in everyday life: identify what needs attention, explain why it matters, and bring urgent information to me at the right time.',
+          'The intended voice is friendly, conversational English. Salsabil is being designed as a practical assistant rather than a general chatbot that waits for every instruction.',
+        ],
+      },
+      {
+        heading: 'Briefings and urgent alerts',
+        paragraphs: [
+          'The planned experience includes a morning briefing, an evening briefing, and phone calls for genuinely urgent items. Briefings should prioritise important changes, explain deadlines, and avoid repeating information that has not changed.',
+          'Calling is an important part of the design, but it needs clear urgency rules and careful testing. A safe test-call milestone will come before enabling routine calls, so delivery, timing, and interruption behaviour can be checked deliberately.',
+        ],
+      },
+      {
+        heading: 'What Salsabil will monitor',
+        paragraphs: [
+          'The planned information sources include Gmail; grants and funding opportunities; AI research and technology news; KSITM school deadlines and activities; and updates across my projects. The goal is to bring those sources together without treating every new message or headline as urgent.',
+          'For email, the assistant should focus on messages that need attention, while avoiding spam, promotions, and unchanged threads. For research and funding updates, it should surface relevant new information and provide enough context to understand why an item matters.',
+        ],
+      },
+      {
+        heading: 'How it is being built',
+        paragraphs: [
+          'The implementation is intended to use reliable open-source components where they make sense, with explicit integrations for the services Salsabil needs to monitor. The system will need clear source tracking, duplicate detection, controlled scheduling, and safeguards around phone calls and any action that affects an external account.',
+          'Salsabil is an early-stage project. The monitoring, briefing, and calling capabilities described here are the intended product, not a claim that a fully deployed assistant is already operating.',
         ],
       },
     ],

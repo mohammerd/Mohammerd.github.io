@@ -4,14 +4,19 @@ import { describe, expect, it } from 'vitest';
 import HomePage from '../page';
 
 describe('homepage', () => {
-  it('introduces Muhammad and shows the three current projects', () => {
+  it('introduces Muhammad and shows the four independent projects', () => {
     render(<HomePage />);
 
     expect(
       screen.getByRole('heading', { name: 'Muhammad Zakari' }),
     ).toBeInTheDocument();
 
-    for (const name of ['AgroGuardAI', 'Hypervisor-Zero', 'AgroMind']) {
+    for (const name of [
+      'AgroGuardAI',
+      'Hypervisor-Zero',
+      'Atlas Quant',
+      'Salsabil',
+    ]) {
       expect(
         screen.getByRole('link', { name: 'Read more about ' + name }),
       ).toBeInTheDocument();

@@ -39,7 +39,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   if (!project) notFound();
 
-  const pageUrl = `${SITE_URL}/projects/${project.slug}/`;
+  const pageUrl = SITE_URL + '/projects/' + project.slug + '/';
 
   return (
     <PageWrapper>
@@ -52,8 +52,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             hasBreadcrumb: true,
           }),
           breadcrumbNode(pageUrl, [
-            { name: 'Home', url: `${SITE_URL}/` },
-            { name: 'Projects', url: `${SITE_URL}/projects/` },
+            { name: 'Home', url: SITE_URL + '/' },
+            { name: 'Projects', url: SITE_URL + '/projects/' },
             { name: project.title, url: pageUrl },
           ]),
         ]}
@@ -66,7 +66,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <figure className="project-detail-brand">
             <Image
               src={withBasePath(project.image)}
-              alt={`${project.title} logo`}
+              alt={project.title + ' logo'}
               width={384}
               height={384}
               priority
@@ -78,16 +78,23 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <h1 className="page-title">{project.title}</h1>
           <p className="page-subtitle">{project.desc}</p>
           <p className="project-detail-stage">{project.stage}</p>
-          <p>
-            <a
-              className="button"
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit website <span aria-hidden="true">↗</span>
-            </a>
-          </p>
+          {project.links && project.links.length > 0 ? (
+            <p className="project-detail-links">
+              {project.links.map((link) => (
+                <a
+                  key={link.url}
+                  className="button"
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </p>
+          ) : (
+            <p className="project-detail-stage">Project link coming soon.</p>
+          )}
         </header>
 
         <div className="project-detail-content page-prose">

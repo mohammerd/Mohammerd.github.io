@@ -9,7 +9,7 @@ import { publishedMarkdown } from '@/lib/published-markdown.mjs';
 import { profilePageNode, sectionPageNodes } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
 
-const ABOUT_DESCRIPTION = `Learn about ${AUTHOR_NAME}, a student and independent AI safety researcher working on agricultural AI and autonomous-agent control.`;
+const ABOUT_DESCRIPTION = `Learn about ${AUTHOR_NAME}, a software engineering student and independent AI safety researcher working across agricultural AI and robotics, AI control, quantitative investing, and personal AI.`;
 
 export const metadata: Metadata = createPageMetadata({
   title: 'About',

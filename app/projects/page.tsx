@@ -9,7 +9,7 @@ import { collectionPageNode, sectionPageNodes } from '@/lib/schema';
 
 const PAGE_TITLE = 'Projects';
 const DESCRIPTION =
-  'Research and projects by Muhammad Zakari across agricultural AI safety and the control of autonomous AI systems.';
+  'Independent projects by Muhammad Zakari across agricultural AI and robotics, autonomous-agent control, quantitative investing, and personal AI systems.';
 
 export const metadata: Metadata = createPageMetadata({
   title: PAGE_TITLE,
@@ -32,7 +32,8 @@ export default function ProjectsPage() {
         <header className="projects-header">
           <h1 className="page-title">{PAGE_TITLE}</h1>
           <p className="page-subtitle">
-            A closer look at the research and products I’m working on.
+            A closer look at the independent research and products I’m
+            developing.
           </p>
         </header>
 
